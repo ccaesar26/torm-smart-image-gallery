@@ -13,8 +13,6 @@ spring.cloud.aws:
 # We will read this from SSM later, but for now we define the bucket name locally
 app:
   s3:
-    # We will create this bucket later
-    # We will use a unique name
-    bucket-name: my-academy-gallery-bucket-${random.uuid}
+    bucket-name: smart-gallery-cezar-12345
   dynamodb:
     table-name: ImageGalleryTable
