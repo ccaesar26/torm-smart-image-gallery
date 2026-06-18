@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: smart-image-gallery
+  config:
+    # "optional:" means it won't crash if the parameter doesn't exist yet
+    # "/smart-image-gallery/" is the folder path in AWS SSM we will use later
+    import: "optional:aws-parameterstore:/smart-image-gallery/"
+
+spring.cloud.aws:
+  region:
+    static: us-east-1 # AWS Academy labs usually run in us-east-1. Change this if your lab uses another region!
+
+# We will read this from SSM later, but for now we define the bucket name locally
+app:
+  s3:
+    # We will create this bucket later
+    # We will use a unique name
+    bucket-name: my-academy-gallery-bucket-${random.uuid}
+  dynamodb:
+    table-name: ImageGalleryTable
